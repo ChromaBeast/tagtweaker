@@ -119,6 +119,10 @@ jobs:
       - name: Build split release APKs
         run: flutter build apk --release --split-per-abi
 
+      # Verifies the Play Store bundle builds (debug-signed here; releases sign it).
+      - name: Build release App Bundle
+        run: flutter build appbundle --release
+
       - name: Report APK sizes
         run: |
           echo "### APK sizes" >> "$GITHUB_STEP_SUMMARY"

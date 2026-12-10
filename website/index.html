@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0d0d"><link rel="icon" href="/assets/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Sora:wght@400;600&display=swap"><link rel="stylesheet" href="/style.css"><title>Tag Tweaker – catalog and quotation app</title><meta name="description" content="Browse your catalog, set markup, GST and rounding, and send a client-ready PDF quotation from your phone."><meta property="og:title" content="Tag Tweaker"><meta property="og:description" content="Price it. Tweak it. Send it. Quotations with pricing rules and on-device PDFs."><meta property="og:image" content="https://tagtweaker.sheershjaiswal.in/assets/01_home_catalog.png"></head><body><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/assets/icon.png" alt="">Tag Tweaker</a><nav aria-label="Main"><a href="/#how">How it works</a><a href="/privacy">Privacy</a><a href="/delete-account">Delete data</a></nav></div></header>
+<main id="main"><div class="wrap hero"><div>
+<h1><span>Price it.</span><span class="t">Tweak it.</span><span class="u">Send it.</span></h1>
+<p class="lead">Tag Tweaker is a catalog and quotation app for shops and wholesalers. Add markup, GST and rounding rules, adjust any price by hand, and share a PDF with your client in seconds.</p>
+<div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=com.sheersh.tag_tweaker">Get it on Google Play</a><a class="btn ghost" href="https://github.com/ChromaBeast/tagtweaker/releases/latest">Download the APK</a></div></div>
+<div class="tagwrap"><form class="tag" id="tag" aria-label="Try the price rules" onsubmit="return false">
+<h2>Samsung Galaxy S26 Ultra</h2><p class="base">Catalog price ₹1,24,999</p>
+<fieldset><label class="l" for="mk">Markup <output id="mkv">12%</output></label><input id="mk" type="range" min="-20" max="40" value="12"></fieldset>
+<fieldset><legend>GST</legend><div class="seg"><label><input type="radio" name="gst" value="0">None</label><label><input type="radio" name="gst" value="5">5%</label><label><input type="radio" name="gst" value="18" checked>18%</label></div></fieldset>
+<fieldset><legend>Rounding</legend><div class="seg"><label><input type="radio" name="rd" value="1">Exact</label><label><input type="radio" name="rd" value="10" >₹10</label><label><input type="radio" name="rd" value="c" checked>Ends in 9</label></div></fieldset>
+<div class="sum" aria-live="polite"><div><span>Price</span><span id="pp">–</span></div><div><span>GST</span><span id="gg">–</span></div><div class="tot"><span>Total</span><b id="tt">–</b></div></div></form></div></div>
+<p class="hint wrap" style="text-align:left;margin:-30px auto 40px">This tag is live. Move the slider to see the rules the app applies to every line of a quote.</p>
+
+<section class="s paper" id="shots"><div class="wrap"><h2 class="big">Built for the counter, not the desk.</h2><p class="sub">High-contrast screens that stay readable in a bright shop, with big touch targets for quick edits while a customer waits.</p>
+<div class="shots" role="list">
+<figure class="shot" role="listitem"><img src="/assets/01_home_catalog.png" alt="Catalog home screen with categories and featured products" loading="lazy" width="540" height="1212"><figcaption><b>Catalog</b>Search and filter by category with live stock counts.</figcaption></figure>
+<figure class="shot" role="listitem"><img src="/assets/02_product_details.png" alt="Product detail screen with image carousel and specifications" loading="lazy" width="540" height="1212"><figcaption><b>Product details</b>Image carousel and the specs customers ask about.</figcaption></figure>
+<figure class="shot" role="listitem"><img src="/assets/03_price_tweaker.png" alt="Price tweaker screen listing favourites with editable prices" loading="lazy" width="540" height="1212"><figcaption><b>Price tweaker</b>Edit any price; hand-typed values beat the rules.</figcaption></figure>
+<figure class="shot" role="listitem"><img src="/assets/04_pdf_preview.png" alt="Generated PDF quotation preview" loading="lazy" width="540" height="1212"><figcaption><b>PDF quote</b>Built on your phone, ready for WhatsApp or print.</figcaption></figure></div></div></section>
+
+<section class="s" id="how"><div class="wrap"><h2 class="big">From shelf to quote in three taps.</h2><p class="sub" style="margin-bottom:32px">Every quote is saved with its client, items, rules and totals, so you can re-send last month's quote in one go.</p>
+<ol class="steps"><li><div class="n">1</div><h3>Pick products</h3><p>Heart the items your client is asking about. They collect in one list.</p></li>
+<li><div class="n">2</div><h3>Set the rules</h3><p>Quote-wide markup or discount, per-category markups, GST and rounding. Override single prices when you need to.</p></li>
+<li><div class="n">3</div><h3>Share the PDF</h3><p>Totals, line items and product pages in one document, generated on the device in under half a second.</p></li></ol></div></section>
+
+<section class="s paper"><div class="wrap"><h2 class="big">Your quotes stay yours.</h2><p class="sub">No ads and no trackers. Sign in with Google or continue as a guest.</p>
+<div class="facts"><div><b>Private by default</b><span>Rules limit each account to its own favourites and quotations.</span></div><div><b>PDFs stay local</b><span>Quotations are generated on your phone and only leave it when you share them.</span></div><div><b>Delete any time</b><span>See <a href="/delete-account">how to delete your data</a> or read the <a href="/privacy">privacy policy</a>.</span></div></div></div></section>
+</main><footer><div class="wrap"><span>&copy; 2026 Tag Tweaker</span><a href="/privacy">Privacy policy</a><a href="/delete-account">Delete your data</a><a href="https://github.com/ChromaBeast/tagtweaker">Source on GitHub</a></div></footer>
+<script>
+(function(){var f=document.getElementById('tag');if(!f)return;var B=124999,R=new Intl.NumberFormat('en-IN');
+function fmt(n){return '₹'+R.format(Math.round(n))}
+function run(){var m=+f.mk.value,g=+f.gst.value,rd=f.rd.value;document.getElementById('mkv').textContent=(m>0?'+':'')+m+'%';
+var p=B*(1+m/100);if(rd==='c'){p=Math.max(9,Math.floor(p/10)*10+9)}else{var s=+rd;p=Math.round(p/s)*s}
+var t=p*g/100;document.getElementById('pp').textContent=fmt(p);document.getElementById('gg').textContent=g?fmt(t):'–';document.getElementById('tt').textContent=fmt(p+t)}
+f.addEventListener('input',run);run()})();
+</script></body></html>

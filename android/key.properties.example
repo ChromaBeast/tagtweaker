@@ -1,0 +1,8 @@
+# Copy to android/key.properties (gitignored) and fill in.
+# Generate a keystore with:
+#   keytool -genkeypair -v -storetype PKCS12 -keystore ~/keystores/tag-tweaker-upload.jks \
+#     -alias upload -keyalg RSA -keysize 2048 -validity 10000
+storeFile=/absolute/path/to/tag-tweaker-upload.jks
+storePassword=CHANGE_ME
+keyAlias=upload
+keyPassword=CHANGE_ME
