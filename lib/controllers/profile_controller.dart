@@ -1,11 +1,12 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tag_tweaker/controllers/authentication_controller.dart';
 import 'package:tag_tweaker/pages/auth/login_page.dart';
 import 'package:tag_tweaker/widgets/custom_snackbar.dart';

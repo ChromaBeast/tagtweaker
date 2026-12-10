@@ -49,7 +49,7 @@
 * **Offline-Tolerant & Cached**: Persistent image caching with `CachedNetworkImage`, plus an in-memory TTL cache in front of Firestore that deduplicates concurrent requests and falls back to stale data on network errors.
 * **Locked-Down Backend**: Schema-validated Firestore and Storage security rules, covered by emulator-backed tests.
 * **50%+ Slashed App Footprint**: Slashed APK bundle size from **55MB+** down to **26.7MB** through ABI splitting, WebP image asset compression, and modular tree-shaking.
-* **Modern Android Toolchain**: Powered by **AGP 8.11.1**, **Kotlin 2.2.20**, and **Gradle 8.14.2** with zero deprecation warnings.
+* **Modern Android Toolchain**: Powered by **AGP 9.3.1**, **Kotlin 2.4.20**, and **Gradle 9.5.0** with zero deprecation warnings.
 
 ---
 
@@ -137,7 +137,7 @@ CI runs all three on every push and pull request, plus `dart format` and `flutte
 ## 📦 Getting Started
 
 ### Prerequisites
-* Flutter SDK (3.38+, Dart 3.10+)
+* Flutter SDK (3.50.2, Dart 3.14.2)
 * Android Studio or VS Code with Flutter extension
 * Android SDK 34+
 * For rules tests and the local backend: Node 22+ and Java 21+

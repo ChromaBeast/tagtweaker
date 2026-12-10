@@ -1,6 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tag_tweaker/controllers/authentication_controller.dart';
 import 'package:tag_tweaker/controllers/favourites_controller.dart';
 import 'package:tag_tweaker/controllers/navigation_controller.dart';
@@ -46,8 +46,15 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Tag Tweaker',
-      themeMode: ThemeMode.dark,
-      darkTheme: darkTheme,
+      // `get`'s GetMaterialApp is typed against the legacy flutter/material
+      // ThemeData, so the material_ui theme and localizations are supplied
+      // through the builder / delegates instead of the theme parameters.
+      localizationsDelegates: [
+        DefaultMaterialLocalizations.delegate,
+        DefaultWidgetsLocalizations.delegate,
+      ],
+      builder: (context, child) =>
+          Theme(data: darkTheme, child: child ?? const SizedBox.shrink()),
       home: const SplashScreen(),
     );
   }

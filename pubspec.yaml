@@ -7,7 +7,7 @@ publish_to: 'none'
 version: 1.2.0+3
 
 environment:
-  sdk: ^3.10.0
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
@@ -40,6 +40,7 @@ dependencies:
   carousel_slider: ^5.1.1
   google_fonts: ^8.2.1
   flutter_animate: ^4.5.2
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:

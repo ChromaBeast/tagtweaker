@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tag_tweaker/controllers/pdf_preview_controller.dart';
 import 'package:tag_tweaker/models/pricing_rules.dart';
 import 'package:tag_tweaker/models/product_model.dart';
