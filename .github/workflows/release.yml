@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag like v1.2.0 to build signed APKs and publish a GitHub Release.
+# Push a tag like v1.2.0 to build signed APKs + a Play Store AAB and publish a GitHub Release.
 #
 # Required repository secrets:
 #   ANDROID_KEYSTORE_BASE64  base64 of the upload keystore (.jks)
@@ -65,10 +65,15 @@ jobs:
       - name: Build signed APKs
         run: flutter build apk --release --split-per-abi
 
+      - name: Build signed App Bundle (Play Store)
+        run: flutter build appbundle --release
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: build/app/outputs/flutter-apk/*.apk
+          files: |
+            build/app/outputs/flutter-apk/*.apk
+            build/app/outputs/bundle/release/app-release.aab
           generate_release_notes: true
 
       - name: Remove signing material
