@@ -52,8 +52,15 @@ class MyApp extends StatelessWidget {
         DefaultMaterialLocalizations.delegate,
         DefaultWidgetsLocalizations.delegate,
       ],
-      builder: (context, child) =>
-          Theme(data: darkTheme, child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => Theme(
+        data: darkTheme,
+        // Maps the material_ui theme/localizations back to the legacy
+        // flutter/material types that GetX overlays (Get.snackbar) read.
+        // ignore: deprecated_member_use
+        child: MaterialUiCompatibilityBridge(
+          child: child ?? const SizedBox.shrink(),
+        ),
+      ),
       home: const SplashScreen(),
     );
   }
