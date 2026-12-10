@@ -1,6 +1,7 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tag_tweaker/controllers/authentication_controller.dart';
 import 'package:tag_tweaker/controllers/product_controller.dart';
 import 'package:tag_tweaker/models/product_model.dart';

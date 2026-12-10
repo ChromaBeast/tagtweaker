@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Highly optimized Canvas-based dashed line painter.
 /// Replaces heavy widget trees (LayoutBuilder + List.generate of dozens of SizedBoxes).

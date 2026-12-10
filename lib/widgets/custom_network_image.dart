@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable network image with disk and memory caching via CachedNetworkImage.
 class CustomNetworkImage extends StatelessWidget {
