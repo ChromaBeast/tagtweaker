@@ -23,7 +23,7 @@ on:
         options: [completed, draft]
         default: draft
       notes:
-        description: Release notes (en-GB)
+        description: Release notes (en-IN)
         type: string
         default: Initial test release of Tag Tweaker.
 
@@ -82,7 +82,7 @@ jobs:
           NOTES: ${{ inputs.notes }}
         run: |
           mkdir -p whatsnew
-          printf '%s\n' "$NOTES" > whatsnew/whatsnew-en-GB
+          printf '%s\n' "$NOTES" > whatsnew/whatsnew-en-IN
 
       - name: Upload to Google Play
         uses: r0adkll/upload-google-play@v1
