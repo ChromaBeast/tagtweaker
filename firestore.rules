@@ -27,6 +27,26 @@ service cloud.firestore {
         && d.itemCount is int && d.itemCount > 0;
     }
 
+    // A merchant's own product. Mirrors validateProductForm (a little looser).
+    function validUserProduct(d, productId) {
+      let allowed = ['id', 'title', 'price', 'rating', 'thumbnail', 'images',
+                     'category', 'brand', 'description', 'isTrending', 'isNew',
+                     'ui', 'createdAt'];
+      return d.keys().hasOnly(allowed)
+        && d.keys().hasAll(['id', 'title', 'price', 'category', 'createdAt'])
+        && d.id == productId
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 120
+        && d.price is number && d.price >= 0 && d.price <= 1000000000
+        && d.category is string && d.category.size() <= 50
+        && d.createdAt is timestamp
+        && (!('brand' in d) || (d.brand is string && d.brand.size() <= 60))
+        && (!('description' in d)
+            || (d.description is string && d.description.size() <= 2000))
+        && (!('thumbnail' in d)
+            || (d.thumbnail is string && d.thumbnail.size() <= 2048))
+        && (!('images' in d) || (d.images is list && d.images.size() <= 10));
+    }
+
     // Mirrors the bounds enforced by PricingRulesSheet.
     function validPricingRules(d) {
       return d.keys().hasOnly(['markupPercent', 'categoryMarkupPercent',
@@ -73,9 +93,19 @@ service cloud.firestore {
         allow update: if false;
       }
 
+      // Private per-merchant catalog. createdAt is set once and then frozen.
+      match /products/{productId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && validUserProduct(request.resource.data, productId);
+        allow update: if isOwner(uid)
+          && validUserProduct(request.resource.data, productId)
+          && request.resource.data.createdAt == resource.data.createdAt;
+      }
+
       match /settings/{settingId} {
-        allow read: if isOwner(uid);
-        allow write: if isOwner(uid)
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
           && settingId == 'pricing'
           && validPricingRules(request.resource.data);
       }

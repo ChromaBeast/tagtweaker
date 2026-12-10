@@ -6,7 +6,7 @@ import {
   assertSucceeds,
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
-import { ref, uploadBytes } from 'firebase/storage';
+import { deleteObject, getBytes, ref, uploadBytes } from 'firebase/storage';
 
 let env;
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
@@ -62,5 +62,47 @@ test('paths outside user_profiles are closed', async () => {
     uploadBytes(ref(storage('alice'), 'public/anything.png'), png, {
       contentType: 'image/png',
     }),
+  );
+});
+
+test('owner can upload, read and delete a product photo', async () => {
+  const photo = ref(storage('alice'), 'user_products/alice/p1/1.jpg');
+  await assertSucceeds(uploadBytes(photo, png, { contentType: 'image/jpeg' }));
+  await assertSucceeds(getBytes(photo));
+  await assertSucceeds(deleteObject(photo));
+});
+
+test("cannot upload into someone else's product folder", async () => {
+  await assertFails(
+    uploadBytes(ref(storage('bob'), 'user_products/alice/p1/1.jpg'), png, {
+      contentType: 'image/jpeg',
+    }),
+  );
+});
+
+test("product photos are private to their owner", async () => {
+  await assertSucceeds(
+    uploadBytes(ref(storage('alice'), 'user_products/alice/p1/2.jpg'), png, {
+      contentType: 'image/jpeg',
+    }),
+  );
+  await assertFails(getBytes(ref(storage('bob'), 'user_products/alice/p1/2.jpg')));
+  await assertFails(
+    getBytes(ref(env.unauthenticatedContext().storage(), 'user_products/alice/p1/2.jpg')),
+  );
+});
+
+test('product photos must be images under 2 MB', async () => {
+  await assertFails(
+    uploadBytes(ref(storage('alice'), 'user_products/alice/p1/doc.pdf'), png, {
+      contentType: 'application/pdf',
+    }),
+  );
+  await assertFails(
+    uploadBytes(
+      ref(storage('alice'), 'user_products/alice/p1/big.jpg'),
+      new Uint8Array(2 * 1024 * 1024 + 1),
+      { contentType: 'image/jpeg' },
+    ),
   );
 });

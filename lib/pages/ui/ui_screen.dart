@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:tag_tweaker/controllers/navigation_controller.dart';
 import 'package:tag_tweaker/pages/ui/core/favourites_page.dart';
 import 'package:tag_tweaker/pages/ui/core/home_page.dart';
+import 'package:tag_tweaker/pages/ui/core/my_products_page.dart';
 import 'package:tag_tweaker/themes/neo_brutal_theme.dart';
 
 class UIPage extends StatelessWidget {
@@ -19,7 +20,11 @@ class UIPage extends StatelessWidget {
       navCtrl.selectedIndex.value = selectedIndex;
     });
 
-    final List<Widget> pages = [const HomePage(), const FavouritesPage()];
+    final List<Widget> pages = [
+      const HomePage(),
+      const MyProductsPage(),
+      const FavouritesPage(),
+    ];
 
     return Scaffold(
       backgroundColor: NeoBrutalColors.background,
@@ -52,9 +57,16 @@ class UIPage extends StatelessWidget {
                   // Vertical Divider
                   Container(width: 4, color: NeoBrutalColors.white),
                   _NavItem(
+                    icon: Icons.inventory_2,
+                    label: 'MY ITEMS',
+                    index: 1,
+                    controller: navCtrl,
+                  ),
+                  Container(width: 4, color: NeoBrutalColors.white),
+                  _NavItem(
                     icon: Icons.favorite,
                     label: 'FAVOURITES',
-                    index: 1,
+                    index: 2,
                     controller: navCtrl,
                   ),
                 ],

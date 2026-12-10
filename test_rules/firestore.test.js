@@ -48,6 +48,23 @@ const pricingRules = (overrides = {}) => ({
   ...overrides,
 });
 
+const userProduct = (overrides = {}) => ({
+  id: 'mine1',
+  title: 'Wireless headphones',
+  price: 1499,
+  rating: 0,
+  thumbnail: 'https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg',
+  images: ['https://firebasestorage.googleapis.com/v0/b/x/o/p.jpg'],
+  category: 'Audio',
+  brand: 'Generic',
+  description: 'Over-ear, 30h battery',
+  isTrending: false,
+  isNew: false,
+  ui: { carousel: false },
+  createdAt: Timestamp.now(),
+  ...overrides,
+});
+
 before(async () => {
   env = await initializeTestEnvironment({
     projectId: 'demo-tagtweaker',
@@ -188,8 +205,107 @@ describe('pricing settings', () => {
     }
   });
 
+  test('owner can delete their pricing rules', async () => {
+    await assertSucceeds(setDoc(rulesDoc(alice()), pricingRules()));
+    await assertSucceeds(deleteDoc(rulesDoc(alice())));
+  });
+
   test("users cannot read someone else's pricing rules", async () => {
     await assertFails(getDoc(rulesDoc(bob(), 'alice')));
+  });
+});
+
+describe('own products', () => {
+  const mine = (db, uid = 'alice', id = 'mine1') =>
+    doc(db, `users/${uid}/products/${id}`);
+
+  test('owner can create, read, edit and delete a valid product', async () => {
+    await assertSucceeds(setDoc(mine(alice()), userProduct()));
+    await assertSucceeds(getDoc(mine(alice())));
+    await assertSucceeds(
+      updateDoc(mine(alice()), { price: 1299, title: 'Headphones v2' }),
+    );
+    await assertSucceeds(deleteDoc(mine(alice())));
+  });
+
+  test('other users cannot read, write or delete them', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users/alice/products/mine1'), userProduct());
+    });
+    await assertFails(getDoc(mine(bob(), 'alice')));
+    await assertFails(setDoc(mine(bob(), 'alice'), userProduct()));
+    await assertFails(deleteDoc(mine(bob(), 'alice')));
+    await assertFails(getDocs(collection(bob(), 'users/alice/products')));
+  });
+
+  test('unauthenticated users have no access', async () => {
+    await assertFails(getDoc(mine(guest(), 'alice')));
+    await assertFails(setDoc(mine(guest(), 'alice'), userProduct()));
+  });
+
+  test('document id must match the id field', async () => {
+    await assertFails(setDoc(mine(alice(), 'alice', 'other'), userProduct()));
+  });
+
+  test('rejects unknown or missing fields', async () => {
+    await assertFails(setDoc(mine(alice()), userProduct({ isAdmin: true })));
+    const { title, ...withoutTitle } = userProduct();
+    await assertFails(setDoc(mine(alice()), withoutTitle));
+    const { createdAt, ...withoutCreated } = userProduct();
+    await assertFails(setDoc(mine(alice()), withoutCreated));
+  });
+
+  test('rejects invalid values', async () => {
+    const invalid = [
+      { title: '' },
+      { title: 'x'.repeat(121) },
+      { price: -1 },
+      { price: 1000000001 },
+      { price: '1499' },
+      { category: 'x'.repeat(51) },
+      { brand: 'x'.repeat(61) },
+      { description: 'x'.repeat(2001) },
+      { thumbnail: 'x'.repeat(2049) },
+      { images: Array.from({ length: 11 }, () => 'u') },
+      { createdAt: 'yesterday' },
+    ];
+    for (const overrides of invalid) {
+      await assertFails(setDoc(mine(alice()), userProduct(overrides)));
+    }
+  });
+
+  test('createdAt cannot be changed after creation', async () => {
+    await assertSucceeds(setDoc(mine(alice()), userProduct()));
+    await assertFails(
+      updateDoc(mine(alice()), { createdAt: Timestamp.fromMillis(0) }),
+    );
+  });
+});
+
+describe('account deletion', () => {
+  // The app deletes every user document client-side before deleting the
+  // auth user, so every owner-delete below must be allowed.
+  test('owner can delete all of their own data', async () => {
+    await assertSucceeds(setDoc(doc(alice(), 'users/alice'), { displayName: 'A' }));
+    await assertSucceeds(setDoc(doc(alice(), 'users/alice/favourites/p1'), product));
+    await assertSucceeds(addDoc(collection(alice(), 'users/alice/quotations'), quotation()));
+    await assertSucceeds(setDoc(doc(alice(), 'users/alice/settings/pricing'), pricingRules()));
+    await assertSucceeds(setDoc(doc(alice(), 'users/alice/products/mine1'), userProduct()));
+
+    await assertSucceeds(deleteDoc(doc(alice(), 'users/alice/favourites/p1')));
+    const quotes = await getDocs(collection(alice(), 'users/alice/quotations'));
+    for (const q of quotes.docs) await assertSucceeds(deleteDoc(q.ref));
+    await assertSucceeds(deleteDoc(doc(alice(), 'users/alice/settings/pricing')));
+    await assertSucceeds(deleteDoc(doc(alice(), 'users/alice/products/mine1')));
+    await assertSucceeds(deleteDoc(doc(alice(), 'users/alice')));
+  });
+
+  test("a user cannot delete someone else's data", async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users/alice/settings/pricing'), pricingRules());
+    });
+    await assertFails(deleteDoc(doc(bob(), 'users/alice/settings/pricing')));
+    await assertFails(deleteDoc(doc(bob(), 'users/alice')));
   });
 });
 

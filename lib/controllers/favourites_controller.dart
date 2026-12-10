@@ -122,6 +122,13 @@ class FavouritesController extends GetxController {
 
   bool isFavourite(String productId) => favouriteIds.contains(productId);
 
+  /// Drops local state for a product whose favourite document was deleted
+  /// elsewhere (for example when the merchant deletes their own product).
+  void forgetProduct(String productId) {
+    favouriteIds.remove(productId);
+    modifiedPrices.remove(productId);
+  }
+
   Future<bool> toggleFavourite(Product product) async {
     final uid = currentUid;
     if (uid == null) {
