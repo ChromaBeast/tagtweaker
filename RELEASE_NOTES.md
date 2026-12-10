@@ -1,6 +1,13 @@
 # Tag Tweaker — Release Notes
 
-## 🧾 What's New in v1.2.0 — Quotations
+## 🧾 What's New in v1.2.0 — Quotations & Your Own Products
+
+### Your own products
+- New **MY ITEMS** tab: add, edit and delete your own products with a photo. Add them to quotes just like catalog items.
+
+### Account & privacy
+- **Delete account** in Profile removes your account, quotes, products and photos.
+- Privacy policy and deletion instructions published with the app; Firebase App Check enabled.
 
 ### Client quotations with pricing rules
 - **Pricing rules**: set a markup (or discount), GST/tax and rounding (exact, ₹1, ₹10 or prices ending in 9) once, and every item in your quote follows it. Typing a price by hand still wins for that item.

@@ -46,6 +46,8 @@
 * **Client Quotations with Pricing Rules**: Apply a quote-wide markup or discount, per-category markups, GST/tax and rounding (exact, ₹1, ₹10 or charm pricing ending in 9). Any price typed by hand overrides the rules for that item. A live subtotal / tax / total bar updates as you edit.
 * **Quotation History**: Every quote is saved per user with its client name, line items, rules and totals. Re-export any past quote as a PDF, or swipe to delete it.
 * **On-Device Vector PDF Engine**: Compiles client-ready quotation PDFs (client block, paginating line-item table, totals, then product pages at quoted prices) in `<400ms` using `pdf` + `printing`, with no server round-trip.
+* **Your Own Products**: Add, edit and delete your own items (name, category, price, brand, description and a photo) from the MY ITEMS tab. They work with favourites and quotations like catalog items and are private to your account.
+* **In-App Account Deletion**: Profile → Delete account removes your Auth account, Firestore data and uploaded photos (Google users re-authenticate first), as Google Play requires.
 * **Offline-Tolerant & Cached**: Persistent image caching with `CachedNetworkImage`, plus an in-memory TTL cache in front of Firestore that deduplicates concurrent requests and falls back to stale data on network errors.
 * **Locked-Down Backend**: Schema-validated Firestore and Storage security rules, covered by emulator-backed tests.
 * **50%+ Slashed App Footprint**: Slashed APK bundle size from **55MB+** down to **26.7MB** through ABI splitting, WebP image asset compression, and modular tree-shaking.
@@ -100,12 +102,13 @@ products/{productId}                      read-only catalog (seeded with admin S
 users/{uid}                               displayName, photoURL
 users/{uid}/favourites/{productId}        product snapshot
 users/{uid}/quotations/{quoteId}          clientName, createdAt, lines[], rules, subtotal, tax, total
+users/{uid}/products/{productId}          your own products (title, category, price, brand, description, thumbnail, images)
 users/{uid}/settings/pricing              markupPercent, categoryMarkupPercent, taxPercent, rounding
 ```
 
 ### Security model
 
-[`firestore.rules`](firestore.rules) and [`storage.rules`](storage.rules) default-deny everything. Signed-in users can read the catalog but never write it. All per-user data is owner-only. Quotations and pricing settings are schema-validated (exact keys, types, bounds such as tax 0–100% and at most 200 lines), and quotations cannot be edited once saved. Profile uploads must be images under 2 MB in the owner's own folder.
+[`firestore.rules`](firestore.rules) and [`storage.rules`](storage.rules) default-deny everything. Signed-in users can read the catalog but never write it. All per-user data is owner-only. Quotations and pricing settings are schema-validated (exact keys, types, bounds such as tax 0–100% and at most 200 lines), and quotations cannot be edited once saved. Own products are schema-validated too (bounded lengths and price, known category, `createdAt` frozen after creation). Profile and product photos must be images under 2 MB in the owner's own folder. Firebase App Check (Play Integrity) is activated at startup; enforcement is switched on in the Firebase console.
 
 ---
 
@@ -172,7 +175,7 @@ python scripts/seed_products.py --emulator
 
 ### Releasing
 
-Bump `version:` in `pubspec.yaml`, then push a matching tag (for example `git tag v1.2.0 && git push origin v1.2.0`). The [Release workflow](.github/workflows/release.yml) runs the tests, builds signed split APKs and publishes a GitHub Release. It needs the `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` repository secrets.
+Bump `version:` in `pubspec.yaml`, then push a matching tag (for example `git tag v1.2.0 && git push origin v1.2.0`). The [Release workflow](.github/workflows/release.yml) runs the tests, builds signed split APKs and a Play Store `.aab` and publishes a GitHub Release. It needs the `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` repository secrets. See [PLAY_STORE.md](PLAY_STORE.md) for the Play Console checklist; the privacy policy lives in [`docs/`](docs/privacy.html) for GitHub Pages.
 
 ---
 

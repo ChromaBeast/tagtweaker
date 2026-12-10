@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -22,6 +23,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.8'
           channel: stable
           cache: true
 
@@ -108,6 +110,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.8'
           channel: stable
           cache: true
 
@@ -116,6 +119,9 @@ jobs:
       # No key.properties in CI, so this falls back to debug signing.
       - name: Build split release APKs
         run: flutter build apk --release --split-per-abi
+
+      - name: Build Play Store app bundle
+        run: flutter build appbundle --release
 
       - name: Report APK sizes
         run: |
@@ -128,4 +134,10 @@ jobs:
         with:
           name: apk-${{ github.sha }}
           path: build/app/outputs/flutter-apk/*.apk
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aab-${{ github.sha }}
+          path: build/app/outputs/bundle/release/*.aab
           retention-days: 14

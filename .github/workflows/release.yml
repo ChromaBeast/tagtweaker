@@ -36,6 +36,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.8'
           channel: stable
           cache: true
 
@@ -64,10 +65,15 @@ jobs:
       - name: Build signed APKs
         run: flutter build apk --release --split-per-abi
 
+      - name: Build signed app bundle
+        run: flutter build appbundle --release
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: build/app/outputs/flutter-apk/*.apk
+          files: |
+            build/app/outputs/flutter-apk/*.apk
+            build/app/outputs/bundle/release/*.aab
           generate_release_notes: true
 
       - name: Remove signing material
