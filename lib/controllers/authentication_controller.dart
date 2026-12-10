@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:tag_tweaker/services/account_deletion_service.dart';
 import 'package:tag_tweaker/services/google_sign_in_service.dart';
 import 'package:tag_tweaker/services/pdf_image_loader_service.dart';
 import 'package:tag_tweaker/widgets/custom_snackbar.dart';
@@ -106,6 +107,31 @@ class AuthenticationController extends GetxController {
     } catch (e) {
       CustomSnackbar.showError(title: 'ERROR', message: 'Sign out failed');
       debugPrint('signOut error: $e');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// Permanently deletes the account and all of its data. Returns null on
+  /// success, or a message to show the user when it did not complete.
+  Future<String?> deleteAccount({AccountDeletionService? service}) async {
+    try {
+      isLoading.value = true;
+      await (service ?? AccountDeletionService()).deleteCurrentAccount();
+
+      PdfImageLoaderService.clearCache();
+      try {
+        // Clear the cached Google session so the next sign-in asks again.
+        await GoogleSignInService.instance.signOut();
+      } catch (e) {
+        debugPrint('Google sign-out after deletion failed: $e');
+      }
+      return null;
+    } on AccountDeletionFailure catch (e) {
+      return e.message;
+    } catch (e) {
+      debugPrint('deleteAccount error: $e');
+      return 'Something went wrong. Nothing was deleted.';
     } finally {
       isLoading.value = false;
     }

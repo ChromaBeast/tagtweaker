@@ -39,6 +39,8 @@ class ProfilePage extends StatelessWidget {
                   _buildUpgradeBanner(),
                   const SizedBox(height: 24),
                   _buildLogoutButton(context, controller),
+                  const SizedBox(height: 32),
+                  _buildDeleteAccountButton(context, controller),
                 ],
               ),
             ),
@@ -163,6 +165,48 @@ class ProfilePage extends StatelessWidget {
         ),
       );
     });
+  }
+
+  Widget _buildDeleteAccountButton(
+    BuildContext context,
+    ProfileController controller,
+  ) {
+    return Obx(
+      () => Semantics(
+        button: true,
+        label: 'Delete account',
+        child: GestureDetector(
+          key: const Key('deleteAccount'),
+          onTap: controller.isLoading.value
+              ? null
+              : () => controller.deleteAccount(context),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 56),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              border: Border.all(color: NeoBrutalColors.orange, width: 3),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  Icons.delete_forever_outlined,
+                  color: NeoBrutalColors.orange,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  'DELETE ACCOUNT',
+                  style: NeoBrutalTheme.heading.copyWith(
+                    fontSize: 14,
+                    color: NeoBrutalColors.orange,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildLogoutButton(

@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:tag_tweaker/controllers/authentication_controller.dart';
 import 'package:tag_tweaker/pages/auth/login_page.dart';
 import 'package:tag_tweaker/widgets/custom_snackbar.dart';
+import 'package:tag_tweaker/widgets/neo_confirm_dialog.dart';
 import 'package:tag_tweaker/widgets/profile_dialogs.dart';
 
 class ProfileController extends GetxController {
@@ -111,6 +112,35 @@ class ProfileController extends GetxController {
         unawaited(Get.offAll(() => const LoginPage()));
       },
     );
+  }
+
+  /// Confirms, then permanently deletes the account and all of its data.
+  Future<void> deleteAccount(BuildContext context) async {
+    final confirmed = await NeoConfirmDialog.show(
+      context,
+      title: 'DELETE ACCOUNT?',
+      message:
+          'This permanently deletes your account, your products and photos, '
+          'favourites, pricing rules and every saved quotation. This cannot '
+          'be undone.',
+      confirmLabel: 'DELETE MY ACCOUNT',
+      destructive: true,
+    );
+    if (!confirmed) return;
+
+    isLoading.value = true;
+    final error = await Get.find<AuthenticationController>().deleteAccount();
+    isLoading.value = false;
+
+    if (error != null) {
+      CustomSnackbar.showError(title: 'NOT DELETED', message: error);
+      return;
+    }
+    CustomSnackbar.showSuccess(
+      title: 'ACCOUNT DELETED',
+      message: 'Your account and data have been removed.',
+    );
+    unawaited(Get.offAll(() => const LoginPage()));
   }
 
   Future<void> updateDisplayName(BuildContext context) async {
