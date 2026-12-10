@@ -76,9 +76,9 @@ class FavouritesController extends GetxController {
   Stream<List<Product>> watchFavourites() {
     final uid = currentUid;
     if (uid == null) return Stream.value(const []);
-    return _favourites(
-      uid,
-    ).snapshots().map((s) => s.docs.map(Product.fromSnapshot).toList());
+    return _favourites(uid)
+        .snapshots()
+        .map((s) => s.docs.map(Product.fromSnapshot).toList());
   }
 
   Future<void> loadFavourites() async {

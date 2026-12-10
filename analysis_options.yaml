@@ -26,6 +26,5 @@ linter:
     require_trailing_commas: true
     sort_child_properties_last: true
     unawaited_futures: true
-    unnecessary_await_in_return: true
     unnecessary_lambdas: true
     use_build_context_synchronously: true
